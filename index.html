@@ -1,144 +1,76 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111111"><meta name="description" content="SATOSHI MINER – Bitcoin-Sammel-Demo"><link rel="manifest" href="manifest.json"><title>SATOSHI MINER</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#102a36"><meta name="description" content="Idle Park – baue deinen eigenen Freizeitpark"><link rel="manifest" href="manifest.json"><title>Idle Park Tycoon</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101010;color:#f5f5f5;font:16px system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}.app{width:min(100%,440px)}.logo{text-align:center;color:#ff9d00;font-weight:900;letter-spacing:3px;font-size:28px;margin:12px}.panel{background:#1b1b1b;border:1px solid #333;border-radius:18px;padding:22px;margin:14px 0;text-align:center}.muted{color:#aaa;font-size:13px}.balance{font-size:42px;font-weight:800;color:#ff9d00;margin:8px}.btn{width:100%;border:0;border-radius:12px;padding:16px;background:#ff9800;color:#171717;font-size:17px;font-weight:800;margin-top:12px}.btn.secondary{background:#333;color:#fff}.row{display:flex;gap:10px}.row>*{flex:1}input{width:100%;padding:13px;border-radius:10px;border:1px solid #555;background:#111;color:white;margin-top:10px}.notice{font-size:12px;color:#bbb;line-height:1.5;text-align:left}
-
-body{display:block;padding:0 0 90px;background:radial-gradient(circle at 50% -10%,#30200b 0,#101010 38%,#090909 100%);min-height:100vh}.app{width:min(100%,480px);margin:0 auto;padding:16px 16px 30px}.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 4px 22px}.eyebrow{font-size:10px;letter-spacing:2px;color:#a6a6a6;font-weight:800}.brand{font-size:22px;font-weight:950;letter-spacing:1.5px}.brand span{color:#ff9d00}.online-dot{font-size:10px;color:#ffb13b;background:#2b1d0a;border:1px solid #70450c;border-radius:20px;padding:7px 10px}.page{display:none;animation:fade .18s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}.hero{background:linear-gradient(145deg,#292016,#171717 65%);border:1px solid #68400e;border-radius:24px;padding:28px 20px;text-align:center;box-shadow:0 14px 35px #0008}.hero-label{font-size:11px;letter-spacing:2px;color:#c5a77d;font-weight:800}.hero .balance{font-size:44px;margin:12px 0;color:#ffad25}.hero-sub{font-size:12px;color:#aaa}.mine-btn{height:62px;font-size:19px;box-shadow:0 5px 0 #a85e00}.mine-btn small{font-size:12px}.hero-foot{font-size:11px;color:#8f8f8f;margin-top:18px}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.quick-card{background:#1b1b1b;border:1px solid #303030;border-radius:16px;padding:16px;display:grid;gap:5px}.quick-card span{font-size:21px}.quick-card b{font-size:13px}.quick-card small{font-size:11px;color:#999}.section-head{padding:10px 4px 6px}.section-head h2{font-size:25px;margin:5px 0}.section-head p{font-size:13px;color:#999;margin:0}.panel{background:#191919;border:1px solid #303030;border-radius:18px;padding:20px;margin:14px 0;text-align:left}.panel .btn{text-align:center}.bottom-nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:#151515f2;border-top:1px solid #333;backdrop-filter:blur(14px)}.nav-item{border:0;background:transparent;color:#888;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:55px;padding:3px 4px}.nav-item span{font-size:20px;line-height:23px}.nav-item small{font-size:10px}.nav-item.active{color:#ffad25}.nav-item.active span{filter:drop-shadow(0 0 5px #ff9d0088)}.notice{font-size:12px;line-height:1.5;color:#bbb}.page .panel b{font-size:16px}.page .panel .muted{line-height:1.5}
-
-.coin-wrap{height:104px;display:grid;place-items:center;margin:8px 0 2px;perspective:500px}
-.coin{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;font-size:48px;font-weight:950;color:#6b3900;background:radial-gradient(circle at 32% 25%,#fff0ad 0 7%,#ffc64d 24%,#e88908 65%,#9b4c00 100%);border:5px solid #ffd36b;box-shadow:0 0 0 4px #8e510e,0 8px 20px #0009,inset 0 0 0 3px #ffe29a; text-shadow:0 1px 0 #ffe9a8;animation:coinHover 2.8s ease-in-out infinite;transform-style:preserve-3d}
-@keyframes coinHover{0%,100%{transform:translateY(0) rotateY(-12deg)}50%{transform:translateY(-7px) rotateY(12deg)}}
-.coin.mining{animation:coinTap .48s ease-out}
-@keyframes coinTap{0%{transform:scale(1) rotateY(0)}35%{transform:scale(1.2) rotateY(180deg);filter:brightness(1.5)}100%{transform:scale(1) rotateY(360deg)}}
-.mine-float{position:absolute;left:50%;top:43%;transform:translate(-50%,0);color:#ffd06a;font-size:17px;font-weight:900;pointer-events:none;text-shadow:0 2px 8px #000;animation:floatUp .95s ease-out forwards;white-space:nowrap;z-index:2}
-@keyframes floatUp{0%{opacity:0;transform:translate(-50%,12px) scale(.8)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-55px) scale(1.08)}}
-.hero{position:relative;overflow:hidden}
-
-.sound-toggle{border:1px solid #67420f;background:#21190e;color:#ffc15a;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:800}
-
-
-.world-scene{height:275px;position:relative;overflow:hidden;border:1px solid #59401f;border-radius:22px;margin:0 0 14px;background:linear-gradient(180deg,#172b3b,#293b40 55%,#15110d);box-shadow:0 14px 30px #0009;touch-action:pan-y}
-#mine3d{display:block;width:100%;height:100%;touch-action:pan-y}
-.scene-tag,.scene-depth{position:absolute;z-index:2;padding:7px 10px;border-radius:10px;background:#101820c9;border:1px solid #8a704755;color:#f5d49a;font-size:10px;font-weight:900;letter-spacing:.7px;pointer-events:none}
-.scene-tag{left:12px;top:12px}.scene-depth{right:12px;bottom:12px;background:#17110dcc}
-.scene-hint{position:absolute;right:12px;top:14px;color:#d6d0c3;font-size:9px;letter-spacing:.8px;opacity:.8;pointer-events:none}
-@media(min-width:420px){.world-scene{height:300px}}
-.game-top{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}.game-top div{background:linear-gradient(145deg,#27231d,#171717);border:1px solid #55432b;border-radius:13px;padding:10px 7px;text-align:center}.game-top small{display:block;color:#a99b83;font-size:9px;letter-spacing:.7px;font-weight:800}.game-top b{display:block;color:#ffd17a;font-size:14px;margin-top:3px}.game-world{height:350px;background:#9bb6c2;border-color:#66502d}.game-world #mine3d{cursor:pointer}.game-world .scene-tag,.game-world .scene-depth{background:#17140fdc;color:#ffe0a2}.mine-progress{background:#1b1915;border:1px solid #463a28;border-radius:14px;padding:12px 14px;margin:0 0 12px}.mine-progress>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#e6c58e}.mine-progress span{color:#aaa}.progress-track{height:8px;background:#393127;border-radius:9px;margin-top:9px;overflow:hidden}.progress-track i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#bd6a17,#ffd36b);border-radius:9px;transition:width .2s}.game-balance{padding:16px;margin-top:0}.game-balance .balance{font-size:34px;margin:5px 0}.game-upgrades{margin-top:8px}.game-upgrades .quick-card{background:linear-gradient(145deg,#25221c,#171717);border-color:#51412b}.mini-upgrade{border:1px solid #94601f;background:#38250e;color:#ffd17a;border-radius:9px;padding:9px 5px;font-weight:800;font-size:11px;margin-top:6px;width:100%}</style></head><body><main class="app">
-<header class="topbar"><div><div class="eyebrow">WELCOME BACK</div><div class="brand">₿ SATOSHI <span>MINER</span></div></div><div style="display:flex;align-items:center;gap:7px"><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 TON AN</button><div class="online-dot">● BETA</div></div></header>
-<section class="page active" id="page-home">
-<div class="game-top"><div><small>DEIN BERGWERK</small><b>STUFE 01</b></div><div><small>MINING-POWER</small><b>0,2 GH/s</b></div><div><small>ARBEITER</small><b>3 / 10</b></div></div>
-<div class="world-scene game-world"><canvas id="mine3d" aria-label="3D-Bergwerk mit Minern und Abbaufläche"></canvas><div class="scene-tag">⛏ BERGWERK · SEKTOR 01</div><div class="scene-depth">GOLDADER · EBENE 1</div><div class="scene-hint">TIPPE AUF DEN BERG ZUM ABBAUEN</div></div>
-<div class="mine-progress"><div><b>⛏ ABBAU-FORTSCHRITT</b><span id="oreProgress">21 / 21 FELSBLÖCKE</span></div><div class="progress-track"><i id="oreBar"></i></div></div>
-<div class="hero game-balance"><div class="hero-label">DEIN DEMO-GUTHABEN</div><div class="balance"><span id="balance">0</span> <small style="font-size:16px">SATS</small></div><div class="hero-sub">Gesammelt: <span id="total">0</span> Demo-SATS</div><button class="btn mine-btn" id="mine">⛏ BERG ABBAUEN <small>(+0,0002)</small></button></div>
-<div class="section-head"><div class="eyebrow">DEIN TEAM</div><h2>👷 Arbeiter & Maschinen</h2><p>Baue dein Bergwerk aus und erhöhe deine Förderleistung.</p></div>
-<div class="quick-grid game-upgrades"><div class="quick-card"><span>👷</span><b>Arbeiter anwerben</b><small>Mehr Hände für den Berg</small><button class="mini-upgrade" id="hireWorker">Anwerben · 100 SATS</button></div><div class="quick-card"><span>⚙️</span><b>Spitzhacke verbessern</b><small>Schnellerer Abbau</small><button class="mini-upgrade" id="upgradePick">Verbessern · 100 SATS</button></div></div>
-<div class="hero-foot" style="text-align:center">Dein Fortschritt wird mit deinem Konto synchronisiert.</div></section><section class="page" id="page-rank"><div class="section-head"><div class="eyebrow">COMMUNITY</div><h2>🏆 Rangliste</h2><p>Die zehn höchsten Demo-Guthaben.</p></div><div class="panel"><b>🏆 RANGLISTE</b><p class="muted">Die zehn höchsten Demo-Guthaben aller angemeldeten Miner.</p><div id="leaderboard" class="muted">Bitte anmelden, um die Rangliste zu sehen.</div><button class="btn secondary" id="leaderboardRefresh">Rangliste aktualisieren</button></div></section>
-<section class="page" id="page-bonus"><div class="section-head"><div class="eyebrow">EXTRAS</div><h2>🎁 Bonus & Upgrades</h2><p>Sammle zusätzliche Demo-Punkte.</p></div><div class="panel"><b>🎁 Täglicher Bonus</b><p class="muted">Hole dir einmal täglich 25 Demo-SATS.</p><button class="btn" id="bonus">Tagesbonus +25</button></div><div class="panel"><b>⚡ Upgrade</b><p class="muted">Upgrade kostet 100 Demo-SATS. Nur ein Demo-Feature.</p><button class="btn secondary" id="upgrade">Upgrade – 100</button></div><p class="muted" id="status">Bereit.</p></section>
-<section class="page" id="page-account"><div class="section-head"><div class="eyebrow">PROFIL</div><h2>👤 Mein Konto</h2><p>Verwalte deine Anmeldung.</p></div><div class="panel"><b>👤 Benutzerkonto</b><p class="muted">Registriere dich oder melde dich mit deinem Konto an.</p><input id="authEmail" type="email" autocomplete="email" placeholder="E-Mail-Adresse"><input id="authPassword" type="password" autocomplete="current-password" placeholder="Passwort (mind. 8 Zeichen)"><button class="btn" id="register">Konto erstellen</button><button class="btn secondary" id="login">Anmelden</button><button class="btn secondary" id="logout" style="display:none">Abmelden</button><p class="muted" id="accountInfo">Nicht angemeldet.</p></div><div class="panel notice"><b>Wichtiger Hinweis</b><br>Diese Version ist ein App-Prototyp mit Demo-Punkten. Es wird kein echtes Bitcoin-Mining durchgeführt und es werden keine echten Satoshis verdient oder ausgezahlt. Demo-Guthaben wird bei Anmeldung mit deinem Konto synchronisiert; ohne Anmeldung bleibt es auf diesem Gerät. Bitte keine echte Wallet-Adresse eingeben.</div></section>
-<section class="page" id="page-ads"><div class="section-head"><div class="eyebrow">MONETIZATION</div><h2>📊 Werbung</h2><p>Prüfe deine Werbestatistik.</p></div><div class="panel"><b>📊 Werbeeinnahmen</b><p class="muted">Prüfe Aufrufe, Klicks und deine tatsächlichen Einnahmen direkt bei Adsterra.</p><button class="btn" id="adsterra">Adsterra-Dashboard öffnen ↗</button><p class="muted">Hinweis: Werte können verzögert erscheinen. Werbung nicht selbst anklicken.</p></div></section>
-<nav class="bottom-nav"><button class="nav-item active" data-page="home"><span>⌂</span><small>Home</small></button><button class="nav-item" data-page="rank"><span>🏆</span><small>Rangliste</small></button><button class="nav-item" data-page="bonus"><span>🎁</span><small>Bonus</small></button><button class="nav-item" data-page="account"><span>👤</span><small>Konto</small></button><button class="nav-item" data-page="ads"><span>▣</span><small>Werbung</small></button></nav>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#102a36;color:#fff;font-family:system-ui,-apple-system,sans-serif}body{overflow-x:hidden}.app{width:min(100%,520px);margin:auto;min-height:100dvh;background:linear-gradient(#173c4a,#102a36);padding-bottom:22px}.top{padding:16px 16px 10px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:20px;font-weight:1000;letter-spacing:1px}.logo span{color:#ffd45e}.level{font-size:11px;color:#c7e4e9;background:#ffffff16;padding:7px 10px;border-radius:20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 12px 12px}.stat{background:#ffffff12;border:1px solid #ffffff20;border-radius:13px;padding:9px;text-align:center}.stat small{display:block;color:#b8d5dc;font-size:10px;font-weight:800;letter-spacing:.6px}.stat b{font-size:17px;color:#ffe08a}.scene-wrap{position:relative;margin:0 10px;border-radius:20px;overflow:hidden;height:390px;background:linear-gradient(#83cde2,#c4e6d5 65%,#72a66a);border:2px solid #ffffff30;box-shadow:0 12px 25px #06182080;touch-action:pan-y}#park{width:100%;height:100%;display:block}.scene-label{position:absolute;top:10px;left:11px;padding:7px 10px;border-radius:10px;background:#102a36cc;font-size:10px;font-weight:900;letter-spacing:1px}.scene-tip{position:absolute;bottom:10px;right:11px;padding:6px 9px;border-radius:9px;background:#102a36bb;color:#e3f7f7;font-size:9px}.section{padding:15px 14px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:9px}.section h2{font-size:18px;margin:0}.section p{font-size:11px;color:#b8d5dc;margin:3px 0 0}.tag{font-size:10px;color:#ffdf83;font-weight:800}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.action{background:linear-gradient(145deg,#245565,#173b49);border:1px solid #4d8995;border-radius:15px;padding:12px;text-align:left;color:#fff;min-height:100px}.action:disabled{opacity:.42}.action .emoji{font-size:25px}.action b{display:block;font-size:13px;margin:4px 0}.action small{font-size:10px;color:#c1dfe3}.action strong{display:block;color:#ffe08a;font-size:12px;margin-top:7px}.wide{width:100%;border:0;border-radius:14px;padding:14px;background:linear-gradient(#ffdc73,#ffb938);color:#4a2c06;font-size:15px;font-weight:950;margin-top:10px;box-shadow:0 4px 0 #b97920}.wide:disabled{opacity:.45;box-shadow:none}.hint{font-size:11px;color:#b8d5dc;line-height:1.5;padding:12px 3px 20px}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#102a36;color:#fff;border:1px solid #76b8b8;border-radius:20px;padding:10px 15px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}.toast.show{opacity:1}@media(max-height:760px){.scene-wrap{height:340px}}
+</style></head><body><main class="app">
+<header class="top"><div class="logo">🎡 IDLE <span>PARK</span></div><div class="level" id="level">PARK-LEVEL 1</div></header>
+<div class="stats"><div class="stat"><small>DEIN GELD</small><b id="money">250</b></div><div class="stat"><small>BESUCHER</small><b id="guests">12</b></div><div class="stat"><small>EINNAHMEN / MIN.</small><b id="income">36</b></div></div>
+<div class="scene-wrap"><canvas id="park" aria-label="Dein dreidimensionaler Freizeitpark"></canvas><div class="scene-label">🌳 DEIN FREIZEITPARK</div><div class="scene-tip">WISCHEN ZUM DREHEN</div></div>
+<section class="section"><div class="section-head"><div><h2>🏗️ Park erweitern</h2><p>Kaufe neues Land und mach deinen Park größer.</p></div><span class="tag" id="plots">1 GRUNDSTÜCK</span></div><button class="wide" id="land">＋ Grundstück kaufen · 150</button></section>
+<section class="section"><div class="section-head"><div><h2>🎠 Attraktionen bauen</h2><p>Mehr Fahrgeschäfte bringen mehr Besucher.</p></div></div><div class="actions">
+<button class="action" id="carousel"><span class="emoji">🎠</span><b>Karussell</b><small>+8 Besucher · +12 Geld/Min.</small><strong>250 Geld</strong></button>
+<button class="action" id="wheel"><span class="emoji">🎡</span><b>Riesenrad</b><small>+20 Besucher · +30 Geld/Min.</small><strong>650 Geld</strong></button>
+<button class="action" id="coaster"><span class="emoji">🎢</span><b>Achterbahn</b><small>+45 Besucher · +75 Geld/Min.</small><strong>1.500 Geld</strong></button>
+<button class="action" id="food"><span class="emoji">🍿</span><b>Snackstand</b><small>+5 Besucher · +18 Geld/Min.</small><strong>180 Geld</strong></button>
+</div><p class="hint" id="status">Dein Park ist geöffnet! Die Einnahmen wachsen automatisch – auch wenn du nicht spielst.</p></section>
+<div class="toast" id="toast"></div></main>
 <script>
 const $=id=>document.getElementById(id);
-let soundEnabled=localStorage.getItem('sm_sound')!=='off';
-let audioContext=null;
-function playTone(kind){
- if(!soundEnabled)return;
- try{
-  const Ctx=window.AudioContext||window.webkitAudioContext;
-  if(!Ctx)return;
-  audioContext=audioContext||new Ctx();
-  if(audioContext.state==='suspended')audioContext.resume();
-  const now=audioContext.currentTime;
-  const presets={
-   mine:[[1320,0,.18],[1980,.012,.23],[2640,.028,.2],[990,.045,.25]],
-   bonus:[[523,0,.12],[659,.12,.12],[784,.24,.2]],
-   upgrade:[[440,0,.1],[660,.1,.1],[880,.2,.24]]
-  };
-  (presets[kind]||presets.mine).forEach(([freq,delay,duration])=>{
-   const osc=audioContext.createOscillator(),gain=audioContext.createGain();
-   osc.type='sine';osc.frequency.setValueAtTime(freq,now+delay);
-   gain.gain.setValueAtTime(.0001,now+delay);
-   gain.gain.exponentialRampToValueAtTime(.075,now+delay+.012);
-   gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);
-   osc.connect(gain);gain.connect(audioContext.destination);
-   osc.start(now+delay);osc.stop(now+delay+duration+.02);
-  });
- }catch(e){}
-}
-function updateSoundButton(){
- const button=$('soundToggle');
- if(!button)return;
- button.textContent=soundEnabled?'🔊 TON AN':'🔇 TON AUS';
- button.setAttribute('aria-pressed',String(soundEnabled));
-}
-
-const SUPABASE_URL='https://etmimvdqdhyfdhqbjcwc.supabase.co';
-const SUPABASE_KEY='sb_publishable_fiJTqKRe0sXDLB9O5iaTEw_ukPhjVd-';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let profile;
-try{profile=JSON.parse(localStorage.getItem('sm_profile')||'null')}catch(e){profile=null}
-if(!profile||!profile.id){profile={id:'SM-'+Date.now().toString(36).toUpperCase(),name:'Miner'};localStorage.setItem('sm_profile',JSON.stringify(profile))}
-const balanceKey='sm_balance_'+profile.id,totalKey='sm_total_'+profile.id;
-let balance=Number(localStorage.getItem(balanceKey)??localStorage.demoSats??0),total=Number(localStorage.getItem(totalKey)??localStorage.demoTotal??0);
-let activeUserId=null, syncReady=false, syncingUserId=null;
-function draw(){$('balance').textContent=balance.toLocaleString('de-DE');$('total').textContent=total.toLocaleString('de-DE');localStorage.setItem(balanceKey,balance);localStorage.setItem(totalKey,total);if(activeUserId&&syncReady)saveRemoteBalance()}
-async function saveRemoteBalance(){if(!activeUserId)return;const {error}=await db.from('user_balances').upsert({user_id:activeUserId,demo_balance:balance,demo_total:total,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error){$('status').textContent='Speichern fehlgeschlagen: '+error.message}else{$('status').textContent='Demo-Guthaben mit deinem Konto synchronisiert.'}}
-async function syncBalance(session){const user=session?.user;if(!user){activeUserId=null;syncReady=false;syncingUserId=null;return}if(activeUserId===user.id&&syncReady)return;if(syncingUserId===user.id)return;syncingUserId=user.id;activeUserId=null;syncReady=false;accountMessage('Angemeldet als '+user.email+'. Guthaben wird geladen …');const {data,error}=await db.from('user_balances').select('demo_balance,demo_total').eq('user_id',user.id).maybeSingle();if(error){syncingUserId=null;accountMessage('Angemeldet, aber Guthaben konnte nicht geladen werden: '+error.message);return}if(data){balance=Number(data.demo_balance);total=Number(data.demo_total)}else{const {error:insertError}=await db.from('user_balances').insert({user_id:user.id,demo_balance:balance,demo_total:total});if(insertError){syncingUserId=null;accountMessage('Konto aktiv, aber Guthaben konnte nicht angelegt werden: '+insertError.message);return}}activeUserId=user.id;syncReady=true;syncingUserId=null;draw();accountMessage('Angemeldet als '+user.email+'. Dein Demo-Guthaben wird online gespeichert.');loadLeaderboard()}
-function accountMessage(s){$('accountInfo').textContent=s}
-async function loadLeaderboard(){const box=$('leaderboard');if(!activeUserId){box.textContent='Bitte anmelden, um die Rangliste zu sehen.';return}box.textContent='Rangliste wird geladen …';const {data,error}=await db.from('user_balances').select('demo_balance').order('demo_balance',{ascending:false}).limit(10);if(error){box.textContent='Rangliste konnte nicht geladen werden: '+error.message;return}if(!data||!data.length){box.textContent='Noch keine Einträge vorhanden.';return}box.innerHTML=data.map((item,i)=>'<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #333"><span>'+(i+1)+'. Miner</span><b style="color:#ff9d00">'+Number(item.demo_balance).toLocaleString('de-DE')+' Demo-SATS</b></div>').join('')}
-$('leaderboardRefresh').onclick=loadLeaderboard;
-$('soundToggle').onclick=()=>{soundEnabled=!soundEnabled;localStorage.setItem('sm_sound',soundEnabled?'on':'off');updateSoundButton();if(soundEnabled)playTone('mine')};updateSoundButton();
-document.querySelectorAll('.nav-item').forEach(button=>button.addEventListener('click',()=>{const page=button.dataset.page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n===button));if(page==='rank')loadLeaderboard();window.scrollTo({top:0,behavior:'smooth'})}));
-
-function showAuth(session){if(session?.user){accountMessage('Angemeldet als '+session.user.email+'. Konto-ID: '+session.user.id);$('logout').style.display='block';$('login').style.display='none';$('register').style.display='none';$('authEmail').style.display='none';$('authPassword').style.display='none'}else{accountMessage('Nicht angemeldet.');$('logout').style.display='none';$('login').style.display='block';$('register').style.display='block';$('authEmail').style.display='block';$('authPassword').style.display='block'}}
-$('register').onclick=async()=>{const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||password.length<8){accountMessage('Bitte E-Mail und ein Passwort mit mindestens 8 Zeichen eingeben.');return}$('register').disabled=true;const {data,error}=await db.auth.signUp({email,password});$('register').disabled=false;if(error){accountMessage('Fehler: '+error.message);return}if(data.session)showAuth(data.session);else accountMessage('Registrierung gestartet. Bitte bestätige deine E-Mail über den Link in deinem Postfach.')} ;
-$('login').onclick=async()=>{const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||!password){accountMessage('Bitte E-Mail und Passwort eingeben.');return}$('login').disabled=true;const {data,error}=await db.auth.signInWithPassword({email,password});$('login').disabled=false;if(error){accountMessage('Anmeldung fehlgeschlagen: '+error.message);return}showAuth(data.session)};
-$('logout').onclick=async()=>{const {error}=await db.auth.signOut();if(error){accountMessage('Abmelden fehlgeschlagen: '+error.message);return}showAuth(null)};
-db.auth.getSession().then(({data})=>{showAuth(data.session);syncBalance(data.session)});
-db.auth.onAuthStateChange((_event,session)=>{showAuth(session);Promise.resolve().then(()=>syncBalance(session))});
-$('mine').onclick=()=>{balance+=0.0002;total+=0.0002;draw();playTone('mine');window.dispatchEvent(new CustomEvent('mountain-hit'));const coin=$('coin');coin.classList.remove('mining');void coin.offsetWidth;coin.classList.add('mining');const pop=document.createElement('span');pop.className='mine-float';pop.textContent='+0,0002';$('page-home').querySelector('.hero').appendChild(pop);setTimeout(()=>pop.remove(),1000);$('status').textContent='+0,0002 Demo-SATS gesammelt.'};
-$('bonus').onclick=()=>{let day=new Date().toDateString();let bonusKey='sm_bonus_'+(activeUserId||profile.id);if(localStorage.getItem(bonusKey)===day){$('status').textContent='Tagesbonus heute bereits abgeholt.';return}localStorage.setItem(bonusKey,day);balance+=25;total+=25;draw();playTone('bonus');$('status').textContent='+25 Demo-SATS Tagesbonus.'};
-$('upgrade').onclick=()=>{if(balance<100){$('status').textContent='Du brauchst 100 Demo-SATS.';return}balance-=100;draw();playTone('upgrade');$('status').textContent='Demo-Upgrade aktiviert (keine echte Hashrate).'};
-$('adsterra').onclick=()=>window.open('https://publishers.adsterra.com/','_blank','noopener');
-$('withdraw').onclick=()=>{$('status').textContent=balance>=1000?'Auszahlung ist in dieser Demo nicht verfügbar. Es wird kein echtes Geld ausgezahlt.':'Mindestauszahlung: 1.000 Demo-SATS. Keine echte Auszahlung verfügbar.'};
-draw();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
+const defaults={money:250,guests:12,income:36,plots:1,rides:[],last:Date.now()};
+let save;try{save={...defaults,...JSON.parse(localStorage.getItem('idlepark_save_v1')||'{}')}}catch(e){save={...defaults}}
+const costs={carousel:250,wheel:650,coaster:1500,food:180};
+const specs={carousel:{guests:8,income:12},wheel:{guests:20,income:30},coaster:{guests:45,income:75},food:{guests:5,income:18}};
+const plotCost=()=>Math.floor(150*Math.pow(1.7,save.plots-1));
+function persist(){save.last=Date.now();localStorage.setItem('idlepark_save_v1',JSON.stringify(save));render()}
+function render(){$('money').textContent=Math.floor(save.money).toLocaleString('de-DE');$('guests').textContent=save.guests.toLocaleString('de-DE');$('income').textContent=save.income.toLocaleString('de-DE');$('plots').textContent=save.plots+' GRUNDSTÜCK'+(save.plots===1?'':'E');$('level').textContent='PARK-LEVEL '+(1+Math.floor((save.plots+save.rides.length-1)/3));$('land').textContent='＋ Grundstück kaufen · '+plotCost().toLocaleString('de-DE');$('land').disabled=save.money<plotCost();for(const id of Object.keys(costs)){$(id).disabled=save.money<costs[id]||save.rides.filter(x=>x===id).length>=save.plots;} }
+function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
+function buyLand(){const c=plotCost();if(save.money<c)return;save.money-=c;save.plots++;persist();window.dispatchEvent(new CustomEvent('park-change'));toast('Neues Grundstück freigeschaltet!')}
+function buyRide(id){const c=costs[id];if(save.money<c||save.rides.filter(x=>x===id).length>=save.plots)return;save.money-=c;save.rides.push(id);save.guests+=specs[id].guests;save.income+=specs[id].income;persist();window.dispatchEvent(new CustomEvent('park-change'));toast('Attraktion gebaut! Besucher kommen!')}
+$('land').onclick=buyLand;for(const id of Object.keys(costs))$(id).onclick=()=>buyRide(id);
+const elapsed=Math.max(0,Math.min(8*60*60,(Date.now()-Number(save.last||Date.now()))/1000));save.money+=elapsed*save.income/60;save.last=Date.now();persist();
+setInterval(()=>{save.money+=save.income/60;render();localStorage.setItem('idlepark_save_v1',JSON.stringify(save))},1000);
+render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
 </script>
-
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const canvas=document.getElementById('mine3d');
+const canvas=document.getElementById('park');
 if(canvas){
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb7c4);scene.fog=new THREE.Fog(0x9bb7c4,18,38);
-const camera=new THREE.PerspectiveCamera(42,canvas.clientWidth/canvas.clientHeight,.1,80);camera.position.set(0,7.5,16);camera.lookAt(0,2.4,0);
-scene.add(new THREE.HemisphereLight(0xe4f1ff,0x51331b,2.2));const sun=new THREE.DirectionalLight(0xffe0ad,3);sun.position.set(-7,12,8);sun.castShadow=true;scene.add(sun);
-const world=new THREE.Group();scene.add(world);const mat=(color,roughness=.9,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});const rock=mat(0x766b5a),stone=mat(0x9a8b73),dark=mat(0x342b22),grass=mat(0x657044),wood=mat(0x754421),gold=mat(0xffb52e,.35,.45),metal=mat(0x59636a,.42,.65),cloth=mat(0xc46b25);
-function add(mesh,x,y,z,g=world){mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;g.add(mesh);return mesh;}
-add(new THREE.Mesh(new THREE.BoxGeometry(19,.65,13),grass),0,-.35,0);
-const mountain=add(new THREE.Mesh(new THREE.ConeGeometry(8.5,9,7,3),rock),0,4,-3.3);mountain.rotation.y=.22;
-add(new THREE.Mesh(new THREE.BoxGeometry(12,.6,1.2),stone),0,1.55,2);
-add(new THREE.Mesh(new THREE.BoxGeometry(7.4,3.3,.42),dark),0,2.9,1.72);
-const ore=[];for(let row=0;row<3;row++)for(let col=0;col<7;col++){const b=add(new THREE.Mesh(new THREE.BoxGeometry(.94,.88,.28),(row+col)%5===0?gold:stone),-3.1+col*1.03,1.85+row*.98,1.99);b.rotation.z=(Math.random()-.5)*.09;ore.push(b);}
-const arch=add(new THREE.Mesh(new THREE.TorusGeometry(1.05,.2,8,20,Math.PI),wood),0,2.05,2.22);arch.rotation.z=Math.PI;
-for(let k=0;k<8;k++){const n=add(new THREE.Mesh(new THREE.OctahedronGeometry(.22),gold),-5.5+Math.random()*11,2.7+Math.random()*4,-.2+Math.random()*1.5);n.rotation.set(Math.random(),Math.random(),Math.random());}
-function cabin(x,z,s){const g=new THREE.Group();world.add(g);add(new THREE.Mesh(new THREE.BoxGeometry(2*s,1.25*s,1.6*s),wood),x,.35*s,z,g);const roof=add(new THREE.Mesh(new THREE.ConeGeometry(1.45*s,.9*s,4),dark),x,1.42*s,z,g);roof.rotation.y=Math.PI/4;add(new THREE.Mesh(new THREE.BoxGeometry(.42*s,.8*s,.06),dark),x,.28*s,z+.82*s,g);}
-cabin(-6,1.4,.85);cabin(6,1.2,.9);
-const belt=add(new THREE.Mesh(new THREE.BoxGeometry(4.5,.18,.65),metal),3.7,.65,2.4);belt.rotation.z=-.12;for(let i=0;i<8;i++){const roller=add(new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.78,10),dark),1.7+i*.55,.48,2.4);roller.rotation.z=Math.PI/2;}
-add(new THREE.Mesh(new THREE.BoxGeometry(1.05,.62,.9),metal),3.1,.95,2.35);for(let i=0;i<5;i++)add(new THREE.Mesh(new THREE.DodecahedronGeometry(.22),i%2?stone:gold),2.75+Math.random()*.7,1.35,2.3+(Math.random()-.5)*.4);
-const miners=[];function miner(x,z,s){const g=new THREE.Group();world.add(g);g.position.set(x,0,z);g.scale.setScalar(s);add(new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,.72,7),cloth),0,.72,0,g);add(new THREE.Mesh(new THREE.SphereGeometry(.22,9,7),mat(0xc9956c)),0,1.22,0,g);add(new THREE.Mesh(new THREE.SphereGeometry(.25,9,6,0,Math.PI*2,0,Math.PI/2),gold),0,1.34,0,g);const arm=new THREE.Group();arm.position.set(.22,1,0);g.add(arm);const h=add(new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,.95,6),wood),0,.42,0,arm);h.rotation.z=-.45;const p=add(new THREE.Mesh(new THREE.BoxGeometry(.72,.1,.13),metal),.28,.88,0,arm);p.rotation.z=-.45;miners.push({g,arm,phase:Math.random()*6});}
-miner(-2.2,3.4,1.05);miner(.2,3.5,.95);miner(2.4,3.2,.9);
-for(const x of [-4.6,4.8]){add(new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,2.1,7),wood),x,.9,3.5);add(new THREE.PointLight(0xffb64d,1.7,5),x,2.1,3.5);}
-for(let i=0;i<18;i++){const r=add(new THREE.Mesh(new THREE.DodecahedronGeometry(.22+Math.random()*.28),i%4===0?gold:rock),-8+Math.random()*16,.05,4+Math.random()*2);r.rotation.set(Math.random(),Math.random(),Math.random());}
-let remaining=ore.length;const debris=[];function progress(){const label=document.getElementById('oreProgress'),bar=document.getElementById('oreBar');if(label)label.textContent=remaining+' / '+ore.length+' FELSBLÖCKE';if(bar)bar.style.width=(remaining/ore.length*100)+'%';}
-function hit(){let piece=ore.find(o=>o.visible);if(!piece){ore.forEach(o=>o.visible=true);remaining=ore.length;progress();return;}piece.visible=false;remaining--;progress();for(let i=0;i<5;i++){const bit=add(new THREE.Mesh(new THREE.DodecahedronGeometry(.12),Math.random()>.7?gold:stone),piece.position.x,piece.position.y,piece.position.z);bit.userData.v=new THREE.Vector3((Math.random()-.5)*.18,.08+Math.random()*.12,.1+Math.random()*.1);debris.push({mesh:bit,life:1});}}
-window.addEventListener('mountain-hit',hit);canvas.addEventListener('pointerdown',()=>document.getElementById('mine').click());
-let drag=false,last=0;canvas.addEventListener('pointerdown',e=>{drag=true;last=e.clientX;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag){world.rotation.y+=(e.clientX-last)*.006;last=e.clientX;}});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
-new ResizeObserver(()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}}).observe(canvas);
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();miners.forEach(m=>{m.arm.rotation.z=-.45+Math.sin(t*4+m.phase)*.48;m.g.position.y=Math.abs(Math.sin(t*4+m.phase))*.035;});debris.forEach((d,i)=>{d.life-=.025;d.mesh.position.add(d.mesh.userData.v);d.mesh.userData.v.y-=.008;d.mesh.scale.setScalar(Math.max(.01,d.life));if(d.life<=0){world.remove(d.mesh);debris.splice(i,1);}});renderer.render(scene,camera);}progress();animate();
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bd5e7);scene.fog=new THREE.Fog(0x9bd5e7,32,65);
+const camera=new THREE.PerspectiveCamera(38,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(13,15,19);camera.lookAt(0,0,0);
+scene.add(new THREE.HemisphereLight(0xe9fbff,0x55714a,2));const sun=new THREE.DirectionalLight(0xfff0ce,2.4);sun.position.set(-8,18,10);sun.castShadow=true;scene.add(sun);
+const world=new THREE.Group();scene.add(world);
+const mat=(c,r=.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const grass=mat(0x69ad61),grass2=mat(0x83c96d),path=mat(0xd8c49a),fence=mat(0xf4e7c7),wood=mat(0x8c5734),red=mat(0xe95745),blue=mat(0x3c9fca),yellow=mat(0xffd24f),white=mat(0xf6f1dc),dark=mat(0x354956);
+function add(g,geo,ma,x,y,z){const o=new THREE.Mesh(geo,ma);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o}
+add(world,new THREE.BoxGeometry(28,.5,28),grass,0,-.35,0);
+const plotGroup=new THREE.Group();world.add(plotGroup);
+const tilePositions=[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];
+const rideGroups=[];
+function tree(x,z){add(world,new THREE.CylinderGeometry(.13,.2,.9,7),wood,x,.35,z);add(world,new THREE.ConeGeometry(.8,1.7,7),mat(0x27834c),x,1.45,z);add(world,new THREE.ConeGeometry(.58,1.25,7),mat(0x3b9c57),x,2.15,z)}
+for(let i=0;i<24;i++){let a=(i/24)*Math.PI*2;tree(Math.cos(a)*12,Math.sin(a)*11)}
+// Main entry and paths
+add(world,new THREE.BoxGeometry(5,.12,2),path,0,-.04,9);
+add(world,new THREE.BoxGeometry(2.2,2.1,.3),white,-1.2,1,10);
+add(world,new THREE.BoxGeometry(2.2,2.1,.3),white,1.2,1,10);
+add(world,new THREE.BoxGeometry(4.8,.4,.45),red,0,2.05,10);
+add(world,new THREE.BoxGeometry(.8,.7,.15),yellow,0,1.35,9.82);
+add(world,new THREE.BoxGeometry(1.2,.12,13),path,0,-.03,2);
+add(world,new THREE.BoxGeometry(13,.12,1.2),path,0,-.02,0);
+function carousel(x,z){const g=new THREE.Group();world.add(g);add(g,new THREE.CylinderGeometry(1.25,1.4,.35,16),yellow,0,.2,0);add(g,new THREE.CylinderGeometry(.12,.16,2.3,10),red,0,1.3,0);const roof=add(g,new THREE.ConeGeometry(1.65,.85,12),red,0,2.55,0);for(let i=0;i<8;i++){const a=i*Math.PI/4;add(g,new THREE.BoxGeometry(.28,.65,.3),[blue,yellow,red,white][i%4],Math.cos(a)*.8,.8,Math.sin(a)*.8)}g.position.set(x,0,z);return g}
+function wheel(x,z){const g=new THREE.Group();world.add(g);const ring=add(g,new THREE.TorusGeometry(1.8,.12,8,24),blue,0,3.3,0);ring.rotation.y=Math.PI/2;const axle=add(g,new THREE.CylinderGeometry(.16,.16,.65,12),yellow,0,3.3,0);axle.rotation.z=Math.PI/2;for(let i=0;i<8;i++){const a=i*Math.PI/4;const spoke=add(g,new THREE.BoxGeometry(.08,3.6,.08),white,0,3.3,0);spoke.rotation.z=a;const seat=add(g,new THREE.BoxGeometry(.45,.5,.45),[red,yellow,blue][i%3],Math.cos(a)*1.8,3.3+Math.sin(a)*1.8,0)}g.position.set(x,0,z);return g}
+function coaster(x,z){const g=new THREE.Group();world.add(g);const pts=[new THREE.Vector3(-2,.4,0),new THREE.Vector3(-1,2,-.4),new THREE.Vector3(0,3.6,0),new THREE.Vector3(1.2,1.1,.4),new THREE.Vector3(2,.5,0)];const curve=new THREE.CatmullRomCurve3(pts);const rail=new THREE.Mesh(new THREE.TubeGeometry(curve,48,.09,8,false),red);rail.position.y=.2;g.add(rail);for(let i=0;i<5;i++){let p=pts[i];add(g,new THREE.CylinderGeometry(.07,.1,p.y,7),dark,p.x,p.y/2,p.z)}g.position.set(x,0,z);return g}
+function stall(x,z){const g=new THREE.Group();world.add(g);add(g,new THREE.BoxGeometry(1.5,1.2,1.2),red,0,.7,0);add(g,new THREE.BoxGeometry(1.8,.25,1.5),yellow,0,1.45,0);add(g,new THREE.BoxGeometry(.8,.5,.08),white,0,.75,.62);g.position.set(x,0,z);return g}
+const center=add(world,new THREE.BoxGeometry(9,.08,9),grass2,0,-.03,0);center.material=grass2;
+const first=carousel(-2.4,-2);const ticket=stall(2.5,2.4);rideGroups.push(first,ticket);
+const unlocked=[];
+function rebuildPlots(){while(plotGroup.children.length)plotGroup.remove(plotGroup.children[0]);const positions=tilePositions.slice(0,Math.min(9,save.plots));positions.forEach(([gx,gz],i)=>{const x=gx*8,z=gz*8;const pad=add(plotGroup,new THREE.BoxGeometry(7.7,.1,7.7),i===0?grass2:grass,x,-.02,z);if(i>0){for(let k=0;k<4;k++){const a=k*Math.PI/2;add(plotGroup,new THREE.BoxGeometry(7.6,.12,.12),fence,x+Math.cos(a)*3.8,.16,z+Math.sin(a)*3.8)}}});}
+function syncRides(){while(rideGroups.length>2){const g=rideGroups.pop();world.remove(g)}const placements=[[-2.4,-2],[2.5,2.4],[2.5,-2.4],[-2.5,2.5],[0,-5],[5,0],[-5,0]];save.rides.forEach((id,i)=>{const [x,z]=placements[(i+2)%placements.length];let g=id==='carousel'?carousel(x,z):id==='wheel'?wheel(x,z):id==='coaster'?coaster(x,z):stall(x,z);rideGroups.push(g)})}
+function drawPark(){rebuildPlots();syncRides()}
+drawPark();window.addEventListener('park-change',drawPark);
+let drag=false,lastX=0,lastY=0;canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;world.rotation.y+=(e.clientX-lastX)*.008;camera.position.y=Math.max(10,Math.min(23,camera.position.y+(e.clientY-lastY)*.025));lastX=e.clientX;lastY=e.clientY});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
+new ResizeObserver(()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}}).observe(canvas);
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();rideGroups.forEach((g,i)=>{if(g.children.length&&i===0)g.rotation.y=t*.7;if(g.children.length&&g.children.some(o=>o.geometry?.type==='TorusGeometry'))g.rotation.z=Math.sin(t*.25)*.025});renderer.render(scene,camera)}animate();
 }
-</script>
-
-<script data-cfasync="false" src="https://bellnewyork.org/14/569106eb83a93eeb542262e7c5669af4"></script>
-</body></html>
+</script></body></html>
