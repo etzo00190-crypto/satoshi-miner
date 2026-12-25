@@ -39,19 +39,22 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const canvas=document.getElementById('park');
 if(canvas){
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bd5e7);scene.fog=new THREE.Fog(0x9bd5e7,32,65);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9df);scene.fog=new THREE.Fog(0x9bc9df,38,78);
 const camera=new THREE.PerspectiveCamera(39,canvas.clientWidth/canvas.clientHeight,.1,120);camera.position.set(15,18,22);camera.lookAt(0,0,0);
-scene.add(new THREE.HemisphereLight(0xe9fbff,0x55714a,2));const sun=new THREE.DirectionalLight(0xfff0ce,2.4);sun.position.set(-8,18,10);sun.castShadow=true;scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xe9f7ff,0x526447,1.45));const sun=new THREE.DirectionalLight(0xffe6bd,3.1);sun.position.set(-12,24,14);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.camera.left=-24;sun.shadow.camera.right=24;sun.shadow.camera.top=24;sun.shadow.camera.bottom=-24;sun.shadow.bias=-.00025;scene.add(sun);
 const world=new THREE.Group();scene.add(world);
+function makePattern(base,detail,kind){const cv=document.createElement('canvas');cv.width=cv.height=256;const cx=cv.getContext('2d');cx.fillStyle=base;cx.fillRect(0,0,256,256);if(kind==='grass'){for(let i=0;i<1800;i++){cx.fillStyle=i%3?'#'+detail:'#557e45';cx.globalAlpha=.16+Math.random()*.22;cx.fillRect(Math.random()*256,Math.random()*256,1+Math.random()*2,1+Math.random()*3)}}else{for(let y=0;y<8;y++)for(let x=0;x<8;x++){cx.fillStyle=(x+y)%2?'#cbb993':'#e5d5b5';cx.globalAlpha=.45;cx.fillRect(x*32+1,y*32+1,30,30);cx.strokeStyle='#a99575';cx.lineWidth=1;cx.strokeRect(x*32+1,y*32+1,30,30)}}cx.globalAlpha=1;const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(5,5);tx.colorSpace=THREE.SRGBColorSpace;return tx}
+const grassTex=makePattern('#6caa5b','8fca70','grass'),pathTex=makePattern('#d9c8a7','','stone');
 const mat=(c,r=.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const grass=mat(0x69ad61),grass2=mat(0x83c96d),path=mat(0xd8c49a),fence=mat(0xf4e7c7),wood=mat(0x8c5734),red=mat(0xe95745),blue=mat(0x3c9fca),yellow=mat(0xffd24f),white=mat(0xf6f1dc),dark=mat(0x354956);
+const grass=new THREE.MeshStandardMaterial({color:0xffffff,map:grassTex,roughness:1}),grass2=mat(0x80b96a),path=new THREE.MeshStandardMaterial({color:0xffffff,map:pathTex,roughness:.95}),fence=mat(0xe8dfc9),wood=mat(0x765039),red=mat(0xc94337,.55),blue=mat(0x3288b4,.48),yellow=mat(0xe8b93f,.55),white=mat(0xe9e5d9),dark=mat(0x303b40,.72);
 function add(g,geo,ma,x,y,z){const o=new THREE.Mesh(geo,ma);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o}
 add(world,new THREE.BoxGeometry(28,.5,28),grass,0,-.35,0);
 const plotGroup=new THREE.Group();world.add(plotGroup);
 const tilePositions=[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];
 const rideGroups=[];
-function tree(x,z){add(world,new THREE.CylinderGeometry(.13,.2,.9,7),wood,x,.35,z);add(world,new THREE.ConeGeometry(.8,1.7,7),mat(0x27834c),x,1.45,z);add(world,new THREE.ConeGeometry(.58,1.25,7),mat(0x3b9c57),x,2.15,z)}
+const leafMats=[mat(0x347a43,1),mat(0x438b4a,1),mat(0x579b50,1)];
+function tree(x,z){const g=new THREE.Group();world.add(g);add(g,new THREE.CylinderGeometry(.12,.22,1.35,9),wood,0,.62,0);for(let b=0;b<3;b++){const branch=add(g,new THREE.CylinderGeometry(.055,.09,.75,7),wood,(b-1)*.22,1.18,0);branch.rotation.z=(b-1)*-.38}const crown=add(g,new THREE.SphereGeometry(.92,12,10),leafMats[Math.floor(Math.random()*leafMats.length)],0,2.05,0);crown.scale.set(1,1.18,.92);for(let i=0;i<3;i++){const a=i*Math.PI*2/3;const puff=add(g,new THREE.SphereGeometry(.57,10,8),leafMats[(i+1)%3],Math.cos(a)*.58,2.12+Math.sin(a)*.2,Math.sin(a)*.58);puff.scale.y=1.15}g.position.set(x,0,z)}
 for(let i=0;i<24;i++){let a=(i/24)*Math.PI*2;tree(Math.cos(a)*12,Math.sin(a)*11)}
 // Großer Haupteingang mit Kassen, Torbogen, Schild und Zufahrtsweg
 add(world,new THREE.BoxGeometry(8,.14,5),path,0,-.08,11.2);
