@@ -13,8 +13,10 @@ body{display:block;padding:0 0 90px;background:radial-gradient(circle at 50% -10
 .mine-float{position:absolute;left:50%;top:43%;transform:translate(-50%,0);color:#ffd06a;font-size:17px;font-weight:900;pointer-events:none;text-shadow:0 2px 8px #000;animation:floatUp .95s ease-out forwards;white-space:nowrap;z-index:2}
 @keyframes floatUp{0%{opacity:0;transform:translate(-50%,12px) scale(.8)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-55px) scale(1.08)}}
 .hero{position:relative;overflow:hidden}
+
+.sound-toggle{border:1px solid #67420f;background:#21190e;color:#ffc15a;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:800}
 </style></head><body><main class="app">
-<header class="topbar"><div><div class="eyebrow">WELCOME BACK</div><div class="brand">₿ SATOSHI <span>MINER</span></div></div><div class="online-dot">● BETA</div></header>
+<header class="topbar"><div><div class="eyebrow">WELCOME BACK</div><div class="brand">₿ SATOSHI <span>MINER</span></div></div><div style="display:flex;align-items:center;gap:7px"><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 TON AN</button><div class="online-dot">● BETA</div></div></header>
 <section class="page active" id="page-home"><div class="hero"><div class="hero-label">DEIN DEMO-GUTHABEN</div><div class="coin-wrap"><div class="coin" id="coin">₿</div></div><div class="balance"><span id="balance">0</span> <small style="font-size:16px">SATS</small></div><div class="hero-sub">Gesammelt: <span id="total">0</span> Demo-SATS</div><button class="btn mine-btn" id="mine">⛏ MINEN <small>(+0,0002)</small></button><div class="hero-foot">Dein Fortschritt wird mit deinem Konto synchronisiert.</div></div><div class="quick-grid"><div class="quick-card"><span>🏆</span><b>Rangliste</b><small>Vergleiche dich</small></div><div class="quick-card"><span>🎁</span><b>Tagesbonus</b><small>Jeden Tag sammeln</small></div></div></section>
 <section class="page" id="page-rank"><div class="section-head"><div class="eyebrow">COMMUNITY</div><h2>🏆 Rangliste</h2><p>Die zehn höchsten Demo-Guthaben.</p></div><div class="panel"><b>🏆 RANGLISTE</b><p class="muted">Die zehn höchsten Demo-Guthaben aller angemeldeten Miner.</p><div id="leaderboard" class="muted">Bitte anmelden, um die Rangliste zu sehen.</div><button class="btn secondary" id="leaderboardRefresh">Rangliste aktualisieren</button></div></section>
 <section class="page" id="page-bonus"><div class="section-head"><div class="eyebrow">EXTRAS</div><h2>🎁 Bonus & Upgrades</h2><p>Sammle zusätzliche Demo-Punkte.</p></div><div class="panel"><b>🎁 Täglicher Bonus</b><p class="muted">Hole dir einmal täglich 25 Demo-SATS.</p><button class="btn" id="bonus">Tagesbonus +25</button></div><div class="panel"><b>⚡ Upgrade</b><p class="muted">Upgrade kostet 100 Demo-SATS. Nur ein Demo-Feature.</p><button class="btn secondary" id="upgrade">Upgrade – 100</button></div><p class="muted" id="status">Bereit.</p></section>
@@ -25,6 +27,39 @@ body{display:block;padding:0 0 90px;background:radial-gradient(circle at 50% -10
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);
+let soundEnabled=localStorage.getItem('sm_sound')!=='off';
+let audioContext=null;
+function playTone(kind){
+ if(!soundEnabled)return;
+ try{
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return;
+  audioContext=audioContext||new Ctx();
+  if(audioContext.state==='suspended')audioContext.resume();
+  const now=audioContext.currentTime;
+  const presets={
+   mine:[[660,0,.07],[880,.075,.09]],
+   bonus:[[523,0,.12],[659,.12,.12],[784,.24,.2]],
+   upgrade:[[440,0,.1],[660,.1,.1],[880,.2,.24]]
+  };
+  (presets[kind]||presets.mine).forEach(([freq,delay,duration])=>{
+   const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+   osc.type='sine';osc.frequency.setValueAtTime(freq,now+delay);
+   gain.gain.setValueAtTime(.0001,now+delay);
+   gain.gain.exponentialRampToValueAtTime(.075,now+delay+.012);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);
+   osc.connect(gain);gain.connect(audioContext.destination);
+   osc.start(now+delay);osc.stop(now+delay+duration+.02);
+  });
+ }catch(e){}
+}
+function updateSoundButton(){
+ const button=$('soundToggle');
+ if(!button)return;
+ button.textContent=soundEnabled?'🔊 TON AN':'🔇 TON AUS';
+ button.setAttribute('aria-pressed',String(soundEnabled));
+}
+
 const SUPABASE_URL='https://etmimvdqdhyfdhqbjcwc.supabase.co';
 const SUPABASE_KEY='sb_publishable_fiJTqKRe0sXDLB9O5iaTEw_ukPhjVd-';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -40,6 +75,7 @@ async function syncBalance(session){const user=session?.user;if(!user){activeUse
 function accountMessage(s){$('accountInfo').textContent=s}
 async function loadLeaderboard(){const box=$('leaderboard');if(!activeUserId){box.textContent='Bitte anmelden, um die Rangliste zu sehen.';return}box.textContent='Rangliste wird geladen …';const {data,error}=await db.from('user_balances').select('demo_balance').order('demo_balance',{ascending:false}).limit(10);if(error){box.textContent='Rangliste konnte nicht geladen werden: '+error.message;return}if(!data||!data.length){box.textContent='Noch keine Einträge vorhanden.';return}box.innerHTML=data.map((item,i)=>'<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #333"><span>'+(i+1)+'. Miner</span><b style="color:#ff9d00">'+Number(item.demo_balance).toLocaleString('de-DE')+' Demo-SATS</b></div>').join('')}
 $('leaderboardRefresh').onclick=loadLeaderboard;
+$('soundToggle').onclick=()=>{soundEnabled=!soundEnabled;localStorage.setItem('sm_sound',soundEnabled?'on':'off');updateSoundButton();if(soundEnabled)playTone('mine')};updateSoundButton();
 document.querySelectorAll('.nav-item').forEach(button=>button.addEventListener('click',()=>{const page=button.dataset.page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n===button));if(page==='rank')loadLeaderboard();window.scrollTo({top:0,behavior:'smooth'})}));
 
 function showAuth(session){if(session?.user){accountMessage('Angemeldet als '+session.user.email+'. Konto-ID: '+session.user.id);$('logout').style.display='block';$('login').style.display='none';$('register').style.display='none';$('authEmail').style.display='none';$('authPassword').style.display='none'}else{accountMessage('Nicht angemeldet.');$('logout').style.display='none';$('login').style.display='block';$('register').style.display='block';$('authEmail').style.display='block';$('authPassword').style.display='block'}}
@@ -48,9 +84,9 @@ $('login').onclick=async()=>{const email=$('authEmail').value.trim(),password=$(
 $('logout').onclick=async()=>{const {error}=await db.auth.signOut();if(error){accountMessage('Abmelden fehlgeschlagen: '+error.message);return}showAuth(null)};
 db.auth.getSession().then(({data})=>{showAuth(data.session);syncBalance(data.session)});
 db.auth.onAuthStateChange((_event,session)=>{showAuth(session);Promise.resolve().then(()=>syncBalance(session))});
-$('mine').onclick=()=>{balance+=0.0002;total+=0.0002;draw();const coin=$('coin');coin.classList.remove('mining');void coin.offsetWidth;coin.classList.add('mining');const pop=document.createElement('span');pop.className='mine-float';pop.textContent='+0,0002';$('page-home').querySelector('.hero').appendChild(pop);setTimeout(()=>pop.remove(),1000);$('status').textContent='+0,0002 Demo-SATS gesammelt.'};
-$('bonus').onclick=()=>{let day=new Date().toDateString();let bonusKey='sm_bonus_'+(activeUserId||profile.id);if(localStorage.getItem(bonusKey)===day){$('status').textContent='Tagesbonus heute bereits abgeholt.';return}localStorage.setItem(bonusKey,day);balance+=25;total+=25;draw();$('status').textContent='+25 Demo-SATS Tagesbonus.'};
-$('upgrade').onclick=()=>{if(balance<100){$('status').textContent='Du brauchst 100 Demo-SATS.';return}balance-=100;draw();$('status').textContent='Demo-Upgrade aktiviert (keine echte Hashrate).'};
+$('mine').onclick=()=>{balance+=0.0002;total+=0.0002;draw();playTone('mine');const coin=$('coin');coin.classList.remove('mining');void coin.offsetWidth;coin.classList.add('mining');const pop=document.createElement('span');pop.className='mine-float';pop.textContent='+0,0002';$('page-home').querySelector('.hero').appendChild(pop);setTimeout(()=>pop.remove(),1000);$('status').textContent='+0,0002 Demo-SATS gesammelt.'};
+$('bonus').onclick=()=>{let day=new Date().toDateString();let bonusKey='sm_bonus_'+(activeUserId||profile.id);if(localStorage.getItem(bonusKey)===day){$('status').textContent='Tagesbonus heute bereits abgeholt.';return}localStorage.setItem(bonusKey,day);balance+=25;total+=25;draw();playTone('bonus');$('status').textContent='+25 Demo-SATS Tagesbonus.'};
+$('upgrade').onclick=()=>{if(balance<100){$('status').textContent='Du brauchst 100 Demo-SATS.';return}balance-=100;draw();playTone('upgrade');$('status').textContent='Demo-Upgrade aktiviert (keine echte Hashrate).'};
 $('adsterra').onclick=()=>window.open('https://publishers.adsterra.com/','_blank','noopener');
 $('withdraw').onclick=()=>{$('status').textContent=balance>=1000?'Auszahlung ist in dieser Demo nicht verfügbar. Es wird kein echtes Geld ausgezahlt.':'Mindestauszahlung: 1.000 Demo-SATS. Keine echte Auszahlung verfügbar.'};
 draw();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
