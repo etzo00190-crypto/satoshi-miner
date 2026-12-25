@@ -10,4 +10,6 @@ $('bonus').onclick=()=>{let day=new Date().toDateString();if(localStorage.bonusD
 $('upgrade').onclick=()=>{if(balance<100){$('status').textContent='Du brauchst 100 Demo-SATS.';return}balance-=100;draw();$('status').textContent='Demo-Upgrade aktiviert (keine echte Hashrate).'};
 $('withdraw').onclick=()=>{$('status').textContent=balance>=1000?'Auszahlung ist in dieser Demo nicht verfügbar. Es wird kein echtes Geld ausgezahlt.':'Mindestauszahlung: 1.000 Demo-SATS. Keine echte Auszahlung verfügbar.'};
 draw();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
-</script></body></html>
+</script>
+<script data-cfasync="false" src="https://bellnewyork.org/14/569106eb83a93eeb542262e7c5669af4"></script>
+</body></html>
